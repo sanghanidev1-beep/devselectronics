@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEV ELECTRONIC PVT. LTD. | Showroom & Global Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar aesthetics for premium look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c1221;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+        /* Infinite brand ticker scrolling keyframes */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-infinite-scroll {
+            display: flex;
+            width: max-content;
+            animation: scroll 35s linear infinite;
+        }
+        /* Hide default scrollbar utility */
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-[#0a0d16] text-gray-100 min-h-screen transition-colors duration-300">
+
+    <div id="app" class="flex flex-col min-h-screen"></div>
+
+    <script>
+        const CATEGORIES = [
+            "All", "Smartphone", "Smartwatch", "Laptop", "Tablets", "Consoles", "PC & Gaming", 
+            "Smart TV", "Home Theater", "Smart Appliances", "Home Appliances"
+        ];
+
+        const BRANDS = [
+            "SAMSUNG", "IPHONE", "ONEPLUS", "NOKIA", "TECHNO", "NOTHING", "REDMI", "REALMI",
+            "LG", "IFB", "ONIDA", "HITACHI", "MITSUBISHI HEAVY INDUSTRY", "BOSCH", "TCL", 
+            "LLOYD", "HAVELLS", "CROMPTON", "ASUS", "HP", "DELL", "MAC BOOK", "IPAD", 
+            "LENOVA", "TITAN", "BLUE STAR", "USHA", "WHIRLPOOL", "PHILLIPS"
+        ];
+
+        const PRODUCTS_DATA = [
+            {
+                id: 1,
+                name: "iPhone 15 Pro Max Ultimate",
+                category: "Smartphone",
+                brand: "IPHONE",
+                basePrice: 144900,
+                rating: 4.9,
+                tagline: "Titanium design, breakthrough A17 Pro camera chip.",
+                colors: [
+                    { name: "Natural Titanium", code: "#8A8B8C", imageColor: "from-slate-400 to-slate-600" },
+                    { name: "Blue Titanium", code: "#2F4452", imageColor: "from-blue-800 to-slate-900" },
+                    { name: "White Titanium", code: "#F5F5F7", imageColor: "from-zinc-100 to-zinc-300" },
+                    { name: "Black Titanium", code: "#232426", imageColor: "from-neutral-800 to-neutral-950" }
+                ],
+                features: ["A17 Pro Chip with 6-Core GPU", "Pro Camera System (48MP Main)", "5x Telephoto Optical Zoom", "USB-C speed updates"],
+                specs: {
+                    "Display": "6.7-inch Super Retina XDR OLED",
+                    "Processor": "A17 Pro SoC",
+                    "Storage": "256GB / 512GB / 1TB",
+                    "Battery": "Up to 29 hours playback"
+                },
+                svgType: "phone"
+            },
+            {
+                id: 2,
+                name: "Galaxy S24 Ultra AI Elite",
+                category: "Smartphone",
+                brand: "SAMSUNG",
+                basePrice: 129999,
+                rating: 4.8,
+                tagline: "Epic, just like that. Powered by Samsung Galaxy AI.",
+                colors: [
+                    { name: "Titanium Yellow", code: "#E8E2CD", imageColor: "from-amber-100 to-yellow-250" },
+                    { name: "Titanium Violet", code: "#4A3B52", imageColor: "from-purple-800 to-zinc-950" },
+                    { name: "Titanium Gray", code: "#737578", imageColor: "from-slate-400 to-stone-600" }
+                ],
+                features: ["Galaxy AI Live Translate", "200MP Ultra-High Res Camera", "Built-in S Pen included", "Snapdragon 8 Gen 3"],
+                specs: {
+                    "Display": "6.8-inch Dynamic AMOLED 2X",
+                    "Processor": "Snapdragon 8 Gen 3 for Galaxy",
+                    "Camera": "200MP + 50MP + 12MP"
+                },
+                svgType: "phone"
+            },
+            {
+                id: 3,
+                name: "MacBook Pro M3 Max Workhorse",
+                category: "Laptop",
+                brand: "MAC BOOK",
+                basePrice: 249900,
+                rating: 5.0,
+                tagline: "Mind-blowing computing power. Extreme power efficiency.",
+                colors: [
+                    { name: "Space Black", code: "#2E3033", imageColor: "from-neutral-800 to-neutral-900" },
+                    { name: "Silver Elegance", code: "#E3E4E5", imageColor: "from-zinc-200 to-slate-300" }
+                ],
+                features: ["M3 Max 16-Core CPU & 40-Core GPU", "Up to 128GB Unified Memory", "Liquid Retina XDR Display"],
+                specs: {
+                    "Display": "16.2-inch Liquid Retina XDR",
+                    "Memory": "48GB Unified RAM",
+                    "Storage": "1TB SSD Ultra-Fast"
+                },
+                svgType: "laptop"
+            },
+            {
+                id: 4,
+                name: "iPad Pro M4 Ultra-Thin",
+                category: "Tablets",
+                brand: "IPAD",
+                basePrice: 99900,
+                rating: 4.8,
+                tagline: "Thinpossible. Tandem OLED and outrageous performance.",
+                colors: [
+                    { name: "Space Gray", code: "#3C3D3A", imageColor: "from-stone-600 to-stone-850" },
+                    { name: "Satin Silver", code: "#E1E2E5", imageColor: "from-zinc-100 to-slate-200" }
+                ],
+                features: ["Apple M4 Next-Gen chip", "Tandem OLED Screen", "Apple Pencil Pro support"],
+                specs: {
+                    "Display": "13-inch Ultra Retina Tandem OLED",
+                    "Processor": "Apple M4 Chipset"
+                },
+                svgType: "tablet"
+            },
+            {
+                id: 5,
+                name: "OnePlus Nord Watch Active",
+                category: "Smartwatch",
+                brand: "ONEPLUS",
+                basePrice: 4999,
+                rating: 4.5,
+                tagline: "Track your pulse. Elevate your aesthetic.",
+                colors: [
+                    { name: "Midnight Black", code: "#1C1C1E", imageColor: "from-black to-neutral-800" },
+                    { name: "Deep Blue", code: "#1D3557", imageColor: "from-blue-900 to-sky-950" }
+                ],
+                features: ["1.78'' AMOLED Bright Display", "105 Sports Tracking Modes", "10-Day Battery Longevity"],
+                specs: {
+                    "Display": "4.52cm (1.78 inch)",
+                    "Battery": "Up to 10 Days typical use"
+                },
+                svgType: "watch"
+              },
+              {
+                id: 6,
+                name: "PlayStation 5 Pro Horizon",
+                category: "Consoles",
+                brand: "SAMSUNG", // Multi-brand integration curation
+                basePrice: 59990,
+                rating: 4.9,
+                tagline: "Witness play like never before with high frame ray tracing.",
+                colors: [
+                    { name: "Cosmic White", code: "#F9F9FB", imageColor: "from-zinc-100 via-neutral-200 to-blue-50" },
+                    { name: "Volcanic Red", code: "#9E2A2B", imageColor: "from-red-700 to-stone-900" }
+                ],
+                features: ["4K 120FPS Gameplay", "Ultra-High-Speed 2TB SSD", "Advanced DualSense Haptics"],
+                specs: {
+                    "GPU": "Custom RDNA Architecture 16.7 TFLOPs",
+                    "Storage": "2TB NVMe SSD"
+                },
+                svgType: "console"
+              },
+              {
+                id: 7,
+                name: "LG OLED EVO AI 4K TV",
+                category: "Smart TV",
+                brand: "LG",
+                basePrice: 189990,
+                rating: 4.9,
+                tagline: "Brightness boosted. Absolute pure blacks of LG OLED.",
+                colors: [
+                    { name: "Brushed Graphite", code: "#3A3D40", imageColor: "from-neutral-700 via-stone-800 to-neutral-950" },
+                    { name: "Slim Silver", code: "#B0B3B8", imageColor: "from-slate-200 to-slate-400" }
+                ],
+                features: ["Alpha 9 Gen 7 AI Processor 4K", "Brightness Booster Max (+70%)", "Gallery Design"],
+                specs: {
+                    "Panel": "OLED evo self-lit pixels",
+                    "Refresh Rate": "Native 120Hz Refresh"
+                },
+                svgType: "tv"
+              },
+              {
+                id: 8,
+                name: "Roger Soundstage Home Theater 7.1",
+                category: "Home Theater",
+                brand: "PHILLIPS",
+                basePrice: 42000,
+                rating: 4.7,
+                tagline: "Cinematic spatial surround audio right in your living room.",
+                colors: [
+                    { name: "Piano Black", code: "#111111", imageColor: "from-zinc-900 to-black" }
+                ],
+                features: ["7.1 Dynamic Channel Spatial Layout", "800W RMS Subwoofer", "Dolby Atmos & DTS:X"],
+                specs: {
+                    "Total Power": "800 Watts RMS",
+                    "Inputs": "HDMI eARC, Optical, Coaxial, BT 5.3"
+                },
+                svgType: "audio"
+              },
+              {
+                id: 9,
+                name: "Mitsubishi Heavy 2.0 Ton 5-Star A/C",
+                category: "Home Appliances",
+                brand: "MITSUBISHI HEAVY INDUSTRY",
+                basePrice: 72500,
+                rating: 4.8,
+                tagline: "Ultra-Fast 3D Airflow Cooling. Zero Noise. Heavy Duty.",
+                colors: [
+                    { name: "Classic Pearl White", code: "#FFFFFF", imageColor: "from-neutral-50 to-neutral-200" }
+                ],
+                features: ["Hyper Inverter Compressors", "Airflow reach of 20 meters", "Self-Cleaning & Air Purifier Filter"],
+                specs: {
+                    "Tonnage": "2.0 Ton Capacity",
+                    "Star Rating": "5-Star BEE Rated",
+                    "Compressor": "Dual Rotary Inverter"
+                },
+                svgType: "ac"
+              },
+              {
+                id: 10,
+                name: "Titan Connected Smart Watch Pro",
+                category: "Smartwatch",
+                brand: "TITAN",
+                basePrice: 11995,
+                rating: 4.6,
+                tagline: "Classic Indian premium elegance meets smartwatch features.",
+                colors: [
+                    { name: "Cognac Leather", code: "#8B5A2B", imageColor: "from-amber-700 to-yellow-950" },
+                    { name: "Steel Silver Metal", code: "#D1D5DB", imageColor: "from-slate-200 to-slate-400" }
+                ],
+                features: ["Analogue Dial with Custom OLED Screen", "Premium Stainless Steel", "BT Calling & Notification Replies"],
+                specs: {
+                    "Strap": "Genuine Italian Leather",
+                    "Waterproof": "5 ATM Water Resistance rating"
+                },
+                svgType: "watch"
+              },
+              {
+                id: 11,
+                name: "Bosch Smart Touch Switch Board",
+                category: "Smart Appliances",
+                brand: "BOSCH",
+                basePrice: 14500,
+                rating: 4.7,
+                tagline: "Control your entire household with modular glass touch panels.",
+                colors: [
+                    { name: "Midnight Obsidian Glass", code: "#18181A", imageColor: "from-gray-900 to-stone-950" }
+                ],
+                features: ["Smart Home App Sync (WiFi & ZigBee)", "Feather-touch capacitive panels", "Custom LED backlit states"],
+                specs: {
+                    "Gang Switches": "8-Key modular layout",
+                    "Max Load": "2400W peak rating"
+                },
+                svgType: "switch"
+              },
+              {
+                id: 12,
+                name: "Havells Stealth Air Smart Fan",
+                category: "Smart Appliances",
+                brand: "HAVELLS",
+                basePrice: 8900,
+                rating: 4.6,
+                tagline: "Whisper quiet operation, smart remote & voice speed modulation.",
+                colors: [
+                    { name: "Carbon Matte Black", code: "#323334", imageColor: "from-zinc-700 to-neutral-800" }
+                ],
+                features: ["BLDC Motor (Saves 60% energy)", "Super Silent aerodynamic blades", "Integrated ambient LED ceiling light"],
+                specs: {
+                    "Sweep Size": "1250 mm wider sweep",
+                    "Max Speed": "350 RPM speed rating"
+                },
+                svgType: "fan"
+              },
+              {
+                id: 13,
+                name: "Phillips Hue Smart Light Kit",
+                category: "Smart Appliances",
+                brand: "PHILLIPS",
+                basePrice: 7999,
+                rating: 4.8,
+                tagline: "16 million colors to sync seamlessly with films, games & music.",
+                colors: [
+                    { name: "Multi-Color Glow", code: "#D946EF", imageColor: "from-purple-500 via-rose-500 to-yellow-400" }
+                ],
+                features: ["Dynamic RGBIC matrix light sync", "Includes Smart Hue network hub", "Set customized waking schedule routines"],
+                specs: {
+                    "Cap Fitting": "E27 / B22 global variants",
+                    "Luminous Flux": "806 lumens peak performance"
+                },
+                svgType: "light"
+              },
+              {
+                id: 14,
+                name: "Asus ROG Zephyrus Gaming PC",
+                category: "PC & Gaming",
+                brand: "ASUS",
+                basePrice: 194900,
+                rating: 4.9,
+                tagline: "Nebula HDR Display. Outrageous RTX 4090 power.",
+                colors: [
+                    { name: "Eclipse Gray", code: "#28292C", imageColor: "from-neutral-800 to-zinc-950" }
+                ],
+                features: ["GeForce RTX 4090 Graphics Card", "AMD Ryzen 9 16-Core Processor", "Liquid metal thermal cooling loop"],
+                specs: {
+                    "Display": "16-inch QHD+ 240Hz Nebula HDR",
+                    "RAM": "32GB DDR5 dual-channel",
+                    "Storage": "2TB NVMe PCIe 4.0 SSD"
+                },
+                svgType: "laptop"
+              },
+              {
+                id: 15,
+                name: "IFB Senator Smart Washing Machine",
+                category: "Home Appliances",
+                brand: "IFB",
+                basePrice: 48990,
+                rating: 4.7,
+                tagline: "9kg capacity front loader with dynamic steam wash AI.",
+                colors: [
+                    { name: "Satin Silver Metal", code: "#A0A5A9", imageColor: "from-slate-300 to-slate-500" }
+                ],
+                features: ["Aqua Energy water filter", "Dynamic 3D steam clean wash", "Smart app control over WiFi"],
+                specs: {
+                    "Capacity": "9.0 kg laundry weight",
+                    "Motor Speed": "1400 RPM spin power"
+                },
+                svgType: "washingmachine"
+              },
+              {
+                id: 16,
+                name: "HP Thunderbolt 120W Charger Block",
+                category: "Charger",
+                brand: "HP",
+                basePrice: 3899,
+                rating: 4.6,
+                tagline: "Compact multi-device charging block utilizing GaN technology.",
+                colors: [
+                    { name: "Matte Charcoal", code: "#1A1B1D", imageColor: "from-neutral-800 to-black" }
+                ],
+                features: ["GaN safe architecture", "3x USB-C Power Delivery ports", "Foldable plug design"],
+                specs: {
+                    "Max Power Output": "120 Watts continuous draw",
+                    "Weight": "160 grams travel size"
+                },
+                svgType: "charger"
+              },
+              {
+                id: 17,
+                name: "Nokia XR21 Rugged 5G",
+                category: "Smartphone",
+                brand: "NOKIA",
+                basePrice: 34999,
+                rating: 4.5,
+                tagline: "Indestructible military-grade drop proof smartphone.",
+                colors: [
+                    { name: "Pine Green", code: "#1E3B2C", imageColor: "from-green-800 to-zinc-900" }
+                ],
+                features: ["MIL-STD-810H dropsafe validation", "IP69K high pressure resistance", "64MP primary night camera"],
+                specs: {
+                    "Display": "6.49-inch FHD+ 120Hz Gorilla Glass",
+                    "Processor": "Snapdragon 695 5G SoC"
+                },
+                svgType: "phone"
+              },
+              {
+                id: 18,
+                name: "Xbox Series X Smart Console",
+                category: "Consoles",
+                brand: "SAMSUNG",
+                basePrice: 55990,
+                rating: 4.8,
+                tagline: "12 teraflops of graphics processing power in monolithic design.",
+                colors: [
+                    { name: "Monolith Black", code: "#0C0D0E", imageColor: "from-zinc-900 to-black" }
+                ],
+                features: ["True 4K Gaming up to 120 FPS", "Xbox Velocity ultra SSD layout", "Quick resume game hopping"],
+                specs: {
+                    "GPU": "Custom RDNA 2 (12 TFLOPs)",
+                    "Storage": "1TB Custom NVMe SSD"
+                },
+                svgType: "console"
+              }
+        ];
+
+        const FRANCHISE_LOCATIONS = {
+            india: [
+                { name: "Rajkot Showroom", manager: "Rajesh Vaghela", phone: "+91 98250 11221", email: "rajkot@develectronic.in", address: "Yagnik Road, Opposite Imperial Palace Hotel, Rajkot, Gujarat - 360001" },
+                { name: "Ahmedabad Mega Hub", manager: "Kunal Shah", phone: "+91 99790 33442", email: "ahmedabad@develectronic.in", address: "S.G. Highway, Ground Floor, Titanium Square, Ahmedabad, Gujarat - 380054" },
+                { name: "Mumbai Tech-Lounge", manager: "Nikhil Sawant", phone: "+91 98112 55663", email: "mumbai@develectronic.in", address: "Linking Road, Bandra West, Near National College, Mumbai, Maharashtra - 400050" },
+                { name: "Delhi Connaught Place", manager: "Ankit Sharma", phone: "+91 99110 77889", email: "delhi@develectronic.in", address: "E-Block, Inner Circle, Connaught Place, New Delhi - 110001" },
+                { name: "Munnar Premium Experience", manager: "Mathew George", phone: "+91 94470 99001", email: "munnar@develectronic.in", address: "Hill View Road, Opp. Rose Garden, Munnar, Kerala - 685612" },
+                { name: "Bangalore Silicon Hub", manager: "Srinivas Raju", phone: "+91 80450 12345", email: "bangalore@develectronic.in", address: "100 Feet Road, Indiranagar, Near Metro Pillar 110, Bangalore, Karnataka - 560038" },
+                { name: "Jaipur Heritage Showroom", manager: "Mahendra Singh", phone: "+91 96100 45678", email: "jaipur@develectronic.in", address: "M.I. Road, Near Panch Batti Circle, Jaipur, Rajasthan - 302001" },
+                { name: "Bhopal Smart Arena", manager: "Sameer Joshi", phone: "+91 75520 89102", email: "bhopal@develectronic.in", address: "M.P. Nagar Zone-1, Near Board Office Square, Bhopal, MP - 462011" },
+                { name: "Indore Central Store", manager: "Deepak Agrawal", phone: "+91 73140 12123", email: "indore@develectronic.in", address: "A.B. Road, Opposite C21 Mall, Indore, MP - 452010" },
+                { name: "Chandigarh Electronics", manager: "Balvinder Singh", phone: "+91 91150 99002", email: "chandigarh@develectronic.in", address: "Sector 17-D, Main Market Road, Chandigarh - 160017" },
+                { name: "Lucknow Royal Avenue", manager: "Amit Mishra", phone: "+91 95540 88221", email: "lucknow@develectronic.in", address: "Hazratganj Main Crossroad, Lucknow, UP - 226001" },
+                { name: "Chennai Coastal Hub", manager: "Karthik Subramanian", phone: "+91 98400 77332", email: "chennai@develectronic.in", address: "Anna Salai, Mount Road, Teynampet, Chennai, TN - 600018" }
+            ],
+            international: [
+                { name: "Moscow Euro-Square", manager: "Dmitry Volkov", phone: "+7 495 234-5678", email: "moscow@develectronic.com", address: "Tverskaya St, 12, Moscow, Russian Federation - 125009" },
+                { name: "Singapore Marina Bay", manager: "Lin Tan Wei", phone: "+65 6789 0123", email: "singapore@develectronic.com", address: "Bayfront Avenue, L1 Shoppes at Marina Bay Sands, Singapore - 018972" },
+                { name: "Algeria Algiers Tech", manager: "Youssef Belkacem", phone: "+213 21 45 67 89", email: "algeria@develectronic.com", address: "Didouche Mourad St, Algiers Centre, Algeria - 16000" },
+                { name: "Paris Champs-Élysées", manager: "Jean-Pierre Laurent", phone: "+33 1 42 25 56 78", email: "france@develectronic.com", address: "Avenue des Champs-Élysées, 75008 Paris, France" },
+                { name: "California Silicon Valley", manager: "Sarah Miller", phone: "+1 408 555-0199", email: "california@develectronic.com", address: "El Camino Real, Palo Alto, CA - 94306, USA" },
+                { name: "Toronto Canada Flagship", manager: "Robert Davidson", phone: "+1 416 987-6543", email: "canada@develectronic.com", address: "Yonge Street, Toronto, ON M5B 2H1, Canada" },
+                { name: "St. Lucia Caribbean Outlet", manager: "Cyril Emmanuel", phone: "+1 758 456-7890", email: "stlucia@develectronic.com", address: "Rodney Bay Marina Blvd, Gros Islet, Saint Lucia" },
+                { name: "Perth Western Gate", manager: "Angus Macdonald", phone: "+61 8 9234 5678", email: "perth@develectronic.com", address: "St Georges Terrace, Perth WA 6000, Australia" }
+            ]
+        };
+
+        const App = {
+            state: {
+                activeCategory: "All",
+                selectedProduct: null,
+                cart: [],
+                isCartOpen: false,
+                theme: "dark",
+                activeTab: "home",
+                activeFranchiseRegion: "india",
+                activeReviewRegion: "india",
+                sliderIndex: 0,
+                couponRevealed: false,
+                couponApplied: false,
+                scratchProgress: 0,
+                toastMessage: null,
+                exhibitionTicket: null,
+                visitorName: "",
+                productColorChoices: {},
+                reviewsState: TESTIMONIALS_SEED,
+                cctvCamera: "lobby",
+                warrantyForm: { name: "", phone: "", serialNo: "", productCategory: "Smartphone", issue: "" },
+                warrantyRegistered: false
+            },
+
+            triggerToast(msg) {
+                this.state.toastMessage = msg;
+                this.render();
+                setTimeout(() => {
+                    this.state.toastMessage = null;
+                    this.render();
+                }, 4000);
+            },
+
+            handleAddToCart(productId, colorName = null) {
+                const product = PRODUCTS_DATA.find(p => p.id === productId);
+                const colorObj = colorName 
+                    ? product.colors.find(c => c.name === colorName) 
+                    : (this.state.productColorChoices[productId] || product.colors[0]);
+
+                const cartItemId = `${product.id}-${colorObj.name.replace(/\s+/g, '-').toLowerCase()}`;
+                const existing = this.state.cart.find(item => item.cartItemId === cartItemId);
+
+                if (existing) {
+                    existing.quantity += 1;
+                    this.triggerToast(`Added another ${product.name} (${colorObj.name}) to cart!`);
+                } else {
+                    this.state.cart.push({
+                        cartItemId,
+                        id: product.id,
+                        name: product.name,
+                        brand: product.brand,
+                        price: product.basePrice,
+                        color: colorObj,
+                        quantity: 1,
+                        svgType: product.svgType
+                    });
+                    this.triggerToast(`Added ${product.name} (${colorObj.name}) to cart!`);
+                }
+                this.render();
+            },
+
+            handleUpdateQuantity(cartItemId, change) {
+                const itemIndex = this.state.cart.findIndex(i => i.cartItemId === cartItemId);
+                if (itemIndex !== -1) {
+                    this.state.cart[itemIndex].quantity += change;
+                    if (this.state.cart[itemIndex].quantity <= 0) {
+                        this.state.cart.splice(itemIndex, 1);
+                    }
+                }
+                this.render();
+            },
+
+            handleRemoveFromCart(cartItemId) {
+                this.state.cart = this.state.cart.filter(i => i.cartItemId !== cartItemId);
+                this.triggerToast("Item removed from checkout queue");
+                this.render();
+            },
+
+            handleColorChange(productId, colorName) {
+                const product = PRODUCTS_DATA.find(p => p.id === productId);
+                const colorObj = product.colors.find(c => c.name === colorName);
+                this.state.productColorChoices[productId] = colorObj;
+                this.render();
+            },
+
+            handleGenerateTicket(e) {
+                e.preventDefault();
+                const nameInput = document.getElementById('visitor-name-input');
+                const name = nameInput ? nameInput.value.trim() : "";
+                if (!name) {
+                    this.triggerToast("Please enter a valid guest name!");
+                    return;
+                }
+                const passNo = "DEV-AMS-" + Math.floor(100000 + Math.random() * 900000);
+                this.state.exhibitionTicket = {
+                    name,
+                    ticketId: passNo,
+                    stalls: "3, 4, 5, 6",
+                    hall: "RAI Amsterdam Hall 8",
+                    dates: "Oct 14-18, 2026"
+                };
+                this.triggerToast("VIP Ticket generated successfully!");
+                this.render();
+            },
+
+            handleWarrantyRegister(e) {
+                e.preventDefault();
+                const name = document.getElementById('warranty-name')?.value;
+                const phone = document.getElementById('warranty-phone')?.value;
+                const serialNo = document.getElementById('warranty-serial')?.value;
+                const category = document.getElementById('warranty-category')?.value;
+                const issue = document.getElementById('warranty-issue')?.value;
+
+                this.state.warrantyForm = { name, phone, serialNo, productCategory: category, issue };
+                this.state.warrantyRegistered = true;
+                this.triggerToast("Warranty Protection Logged!");
+                this.render();
+            },
+
+            handlePostReview(e) {
+                e.preventDefault();
+                const name = document.getElementById('review-name')?.value;
+                const location = document.getElementById('review-location')?.value || "Verified Customer";
+                const rating = document.getElementById('review-rating')?.value || 5;
+                const product = document.getElementById('review-product')?.value;
+                const comment = document.getElementById('review-comment')?.value;
+                const region = document.getElementById('review-region')?.value;
+
+                const addedReview = {
+                    id: Date.now(),
+                    name,
+                    location,
+                    rating: parseInt(rating),
+                    comment,
+                    product
+                };
+
+                this.state.reviewsState[region].unshift(addedReview);
+                this.triggerToast(`Review posted successfully to our ${region} board!`);
+                this.render();
+            },
+
+            renderProductSVG(product, colorObj) {
+                const colorHex = colorObj?.code || "#4F5D75";
+                const imageColor = colorObj?.imageColor || "from-slate-400 to-slate-600";
+                
+                let svgContent = '';
+                switch(product.svgType) {
+                    case 'phone':
+                        svgContent = `
+                            <rect x="30" y="10" width="40" height="80" rx="8" fill="#1F2937" stroke="${colorHex}" stroke-width="3" />
+                            <rect x="34" y="14" width="32" height="72" rx="4" fill="#030712" />
+                            <rect x="36" y="16" width="28" height="68" rx="2" fill="${colorHex}" opacity="0.15" />
+                            <rect x="44" y="12" width="12" height="3" rx="1.5" fill="#1F2937" />
+                            <line x1="45" y1="82" x2="55" y2="82" stroke="#4B5563" stroke-width="1.5" stroke-linecap="round" />
+                        `;
+                        break;
+                    case 'tablet':
+                        svgContent = `
+                            <rect x="20" y="15" width="60" height="70" rx="6" fill="#1F2937" stroke="${colorHex}" stroke-width="3" />
+                            <rect x="24" y="19" width="52" height="62" rx="3" fill="#030712" />
+                            <circle cx="50" cy="76" r="2" fill="#9CA3AF" />
+                        `;
+                        break;
+                    case 'laptop':
+                        svgContent = `
+                            <rect x="25" y="25" width="70" height="46" rx="3" fill="#111827" stroke="${colorHex}" stroke-width="3" />
+                            <rect x="28" y="28" width="64" height="40" fill="#030712" />
+                            <rect x="30" y="30" width="60" height="36" fill="${colorHex}" opacity="0.1" />
+                            <path d="M15 71h90l4 5H11l4-5z" fill="#1F2937" stroke="${colorHex}" stroke-width="2.5" />
+                            <rect x="50" y="72" width="20" height="3" rx="1" fill="#374151" />
+                        `;
+                        break;
+                    case 'watch':
+                        svgContent = `
+                            <rect x="42" y="10" width="16" height="80" rx="3" fill="${colorHex}" opacity="0.7" />
+                            <circle cx="50" cy="50" r="22" fill="#1F2937" stroke="${colorHex}" stroke-width="4" />
+                            <circle cx="50" cy="50" r="18" fill="#030712" />
+                            <circle cx="50" cy="50" r="15" fill="${colorHex}" opacity="0.2" />
+                            <line x1="50" y1="36" x2="50" y2="39" stroke="#9CA3AF" stroke-width="2" />
+                            <line x1="50" y1="64" x2="50" y2="61" stroke="#9CA3AF" stroke-width="2" />
+                        `;
+                        break;
+                    case 'tv':
+                        svgContent = `
+                            <rect x="15" y="30" width="90" height="52" rx="2" fill="#1F2937" stroke="${colorHex}" stroke-width="3" />
+                            <rect x="17" y="32" width="86" height="48" fill="#030712" />
+                            <rect x="20" y="35" width="80" height="42" fill="${colorHex}" opacity="0.15" />
+                            <path d="M48 82l-8 12h40l-8-12H48z" fill="#111827" stroke="${colorHex}" stroke-width="1.5" />
+                        `;
+                        break;
+                    case 'ac':
+                        svgContent = `
+                            <rect x="15" y="40" width="90" height="28" rx="4" fill="#1F2937" stroke="${colorHex}" stroke-width="3" />
+                            <line x1="20" y1="60" x2="100" y2="60" stroke="${colorHex}" stroke-width="2.5" />
+                            <circle cx="85" cy="48" r="1.5" fill="#10B981" />
+                            <circle cx="90" cy="48" r="1.5" fill="#3B82F6" />
+                        `;
+                        break;
+                    case 'fan':
+                        svgContent = `
+                            <circle cx="50" cy="50" r="12" fill="#1F2937" stroke="${colorHex}" stroke-width="3" />
+                            <path d="M50 38c0-15 4-20 0-30-4 10 0 15 0 30z" fill="${colorHex}" />
+                            <path d="M62 50c15 0 20 4 30 0-10-4-15 0-30 0z" fill="${colorHex}" />
+                            <path d="M38 50c-15 0-20-4-30 0 10 4 15 0 30 0z" fill="${colorHex}" />
+                        `;
+                        break;
+                    case 'light':
+                        svgContent = `
+                            <path d="M35 45c0-10 6-18 15-18s15 8 15 18c0 8-5 12-7 15h-16c-2-3-7-7-7-15z" fill="${colorHex}" opacity="0.8" />
+                            <rect x="42" y="60" width="16" height="10" fill="#374151" stroke="${colorHex}" stroke-width="1.5" />
+                            <circle cx="50" cy="45" r="5" fill="#FFFFFF" opacity="0.8" />
+                        `;
+                        break;
+                    case 'switch':
+                        svgContent = `
+                            <rect x="25" y="25" width="50" height="50" rx="6" fill="#111827" stroke="${colorHex}" stroke-width="3.5" />
+                            <rect x="33" y="33" width="12" height="12" rx="2" fill="${colorHex}" opacity="0.3" />
+                            <rect x="55" y="33" width="12" height="12" rx="2" fill="${colorHex}" opacity="0.3" />
+                            <rect x="33" y="55" width="12" height="12" rx="2" fill="${colorHex}" opacity="0.3" />
+                            <rect x="55" y="55" width="12" height="12" rx="2" fill="${colorHex}" opacity="0.3" />
+                        `;
+                        break;
+                    case 'console':
+                        svgContent = `
+                            <path d="M20 40c0-10 15-15 30-15s30 5 30 15-5 35-15 35H35C25 75 20 50 20 40z" fill="#1F2937" stroke="${colorHex}" stroke-width="3.5" />
+                            <rect x="30" y="44" width="8" height="8" fill="#111827" />
+                            <circle cx="66" cy="44" r="3" fill="#B91C1C" />
+                            <circle cx="72" cy="49" r="3" fill="#1E40AF" />
+                        `;
+                        break;
+                    case 'washingmachine':
+                        svgContent = `
+                            <rect x="25" y="15" width="50" height="70" rx="5" fill="#1F2937" stroke="${colorHex}" stroke-width="3" />
+                            <circle cx="50" cy="53" r="18" fill="#111827" stroke="${colorHex}" stroke-width="2" />
+                            <circle cx="50" cy="53" r="12" fill="#030712" />
+                            <rect x="32" y="23" width="36" height="6" rx="1" fill="#374151" />
+                        `;
+                        break;
+                    case 'charger':
+                        svgContent = `
+                            <rect x="35" y="30" width="30" height="40" rx="4" fill="#1F2937" stroke="${colorHex}" stroke-width="3" />
+                            <rect x="42" y="20" width="4" height="10" rx="1" fill="#9CA3AF" />
+                            <rect x="54" y="20" width="4" height="10" rx="1" fill="#9CA3AF" />
+                            <circle cx="50" cy="55" r="3" fill="${colorHex}" />
+                        `;
+                        break;
+                    default:
+                        svgContent = `
+                            <rect x="25" y="25" width="50" height="50" rx="8" fill="#1F2937" stroke="${colorHex}" stroke-width="3" />
+                            <circle cx="50" cy="50" r="10" fill="${colorHex}" opacity="0.5" />
+                        `;
+                }
+
+                // Add spinning animation strictly to fan SVGs
+                const extraClass = (product.svgType === 'fan') ? 'animate-spin' : '';
+
+                return `
+                    <svg class="w-28 h-28 filter drop-shadow-lg ${extraClass}" viewBox="0 0 100 100" fill="none">
+                        <div class="absolute inset-0 bg-gradient-to-b opacity-10 ${imageColor}"></div>
+                        ${svgContent}
+                    </svg>
+                `;
+            },
+
+            init() {
+                // Initialize first color for color choices map
+                PRODUCTS_DATA.forEach(p => {
+                    this.state.productColorChoices[p.id] = p.colors[0];
+                });
+
+                // Auto-timer for product spotlight slider
+                setInterval(() => {
+                    if (this.state.activeTab === 'home') {
+                        this.state.sliderIndex = (this.state.sliderIndex + 1) % 6;
+                        this.render();
+                    }
+                }, 8000);
+
+                this.render();
+            },
+
+            render() {
+                const root = document.getElementById('app');
+                if (!root) return;
+
+                // State Math Calculations
+                const cartSubtotal = this.state.cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+                const totalCartUnitsCount = this.state.cart.reduce((acc, item) => acc + item.quantity, 0);
+
+                const isEligibleForDiscount = cartSubtotal >= 10000;
+                const standardDiscountAmount = isEligibleForDiscount ? cartSubtotal * 0.10 : 0;
+
+                const isEligibleForBuy5Get2 = cartSubtotal >= 50000 && totalCartUnitsCount >= 5;
+                let buy5Get2Discount = 0;
+                if (isEligibleForBuy5Get2) {
+                    const unwoundItems = [];
+                    this.state.cart.forEach(item => {
+                        for(let i = 0; i < item.quantity; i++) {
+                            unwoundItems.push(item.price);
+                        }
+                    });
+                    unwoundItems.sort((a, b) => a - b);
+                    buy5Get2Discount = unwoundItems[0] + (unwoundItems[1] || 0);
+                }
+
+                const isEligibleForCoupon = cartSubtotal >= 55000;
+                const couponDiscountAmount = (isEligibleForCoupon && this.state.couponApplied) ? 5000 : 0;
+                const cartFinalTotal = Math.max(0, cartSubtotal - standardDiscountAmount - buy5Get2Discount - couponDiscountAmount);
+
+                const activeProductInSlider = PRODUCTS_DATA[this.state.sliderIndex];
+                const activeSliderColor = this.state.productColorChoices[activeProductInSlider.id] || activeProductInSlider.colors[0];
+
+                const filteredProducts = this.state.activeCategory === "All" 
+                    ? PRODUCTS_DATA 
+                    : PRODUCTS_DATA.filter(p => p.category === this.state.activeCategory);
+
+                // Main Layout Template
+                root.innerHTML = `
+                    <!-- Toast system container -->
+                    ${this.state.toastMessage ? `
+                        <div class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center space-x-3 border border-cyan-400">
+                            <i data-lucide="sparkles" class="text-yellow-300 w-5 h-5 animate-pulse"></i>
+                            <span class="font-semibold text-sm">${this.state.toastMessage}</span>
+                        </div>
+                    ` : ''}
+
+                    <!-- Top event banner -->
+                    <div class="bg-gradient-to-r from-indigo-800 via-blue-900 to-cyan-800 text-white text-[11px] sm:text-xs py-2.5 px-4 font-medium flex flex-col md:flex-row justify-between items-center gap-2 z-40 relative shadow-inner">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-rose-500 text-[9px] uppercase font-bold px-2 py-0.5 rounded animate-pulse">Mega Deal Active</span>
+                            <span>🎁 Buy 5 items over ₹50,000 and get the 2 cheapest items completely FREE!</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span>🇳🇱 Amsterdam Exhibition: Stall 3,4,5,6</span>
+                            <button onclick="App.state.activeTab = 'home'; setTimeout(() => document.getElementById('exhibition-section')?.scrollIntoView({ behavior: 'smooth' }), 100); App.render();" class="underline hover:text-cyan-200 font-bold">
+                                Claim Free Entry Pass
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Showroom Premium Header -->
+                    <header class="sticky top-0 z-30 backdrop-blur-md bg-opacity-90 border-b shadow-md border-slate-800 bg-[#0c1221]/95">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                            
+                            <!-- Logo Area -->
+                            <div class="flex items-center space-x-3 cursor-pointer" onclick="App.state.activeTab = 'home'; App.render();">
+                                <div class="relative w-12 h-12 flex items-center justify-center bg-gradient-to-tr from-cyan-400 to-indigo-600 rounded-2xl shadow-lg border border-cyan-300/30">
+                                    <div class="relative">
+                                        <i data-lucide="cpu" class="w-7 h-7 text-white animate-pulse"></i>
+                                        <div class="absolute top-0 right-0 w-2 h-2 rounded-full bg-emerald-400"></div>
+                                    </div>
+                                    <div class="absolute -bottom-1 -right-1 bg-yellow-400 w-4 h-4 rounded-full border border-slate-950 flex items-center justify-center">
+                                        <span class="text-[8px] font-black text-black">DEV</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h1 class="text-lg md:text-xl font-black tracking-tight text-white flex items-center">
+                                        DEV ELECTRONIC <span class="text-cyan-400 ml-1.5 font-light text-sm hidden sm:inline">PVT. LTD.</span>
+                                    </h1>
+                                    <span class="text-[10px] text-gray-400 tracking-wider uppercase font-semibold block">Jamnagar HQ • Multi-Brand Dynamic Showcase</span>
+                                </div>
+                            </div>
+
+                            <!-- Desktop Nav -->
+                            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+                                <button onclick="App.state.activeTab = 'home'; App.render();" class="hover:text-cyan-400 transition-colors ${this.state.activeTab === 'home' ? 'text-cyan-400' : 'text-gray-300'}">
+                                    Showroom Tour
+                                </button>
+                                <button onclick="App.state.activeTab = 'products'; App.render();" class="hover:text-cyan-400 transition-colors ${this.state.activeTab === 'products' ? 'text-cyan-400' : 'text-gray-300'}">
+                                    Interactive Catalogue
+                                </button>
+                                <button onclick="App.state.activeTab = 'infrastructure'; App.render();" class="hover:text-cyan-400 transition-colors ${this.state.activeTab === 'infrastructure' ? 'text-cyan-400' : 'text-gray-300'}">
+                                    Our Infrastructure
+                                </button>
+                                <button onclick="App.state.activeTab = 'franchises'; App.render();" class="hover:text-cyan-400 transition-colors ${this.state.activeTab === 'franchises' ? 'text-cyan-400' : 'text-gray-300'}">
+                                    Global Network
+                                </button>
+                                <button onclick="App.state.activeTab = 'warranty'; App.render();" class="hover:text-cyan-400 transition-colors ${this.state.activeTab === 'warranty' ? 'text-cyan-400' : 'text-gray-300'}">
+                                    Warranty Registry
+                                </button>
+                            </nav>
+
+                            <!-- Theme & Cart controls -->
+                            <div class="flex items-center space-x-4">
+                                <button onclick="App.state.theme = (App.state.theme === 'dark' ? 'light' : 'dark'); App.render();" class="p-2.5 rounded-xl bg-slate-800 text-yellow-400 hover:bg-slate-700 transition">
+                                    <i data-lucide="${this.state.theme === 'dark' ? 'sun' : 'moon'}" class="w-5 h-5 text-yellow-400"></i>
+                                </button>
+                                <button onclick="App.state.isCartOpen = true; App.render();" class="relative p-2.5 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 text-white hover:brightness-110 shadow-lg flex items-center gap-2 transition">
+                                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                                    <span class="text-xs font-bold hidden sm:inline">Checkout Sandbox</span>
+                                    ${totalCartUnitsCount > 0 ? `
+                                        <span class="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-black animate-bounce border border-slate-950">
+                                            ${totalCartUnitsCount}
+                                        </span>
+                                    ` : ''}
+                                </button>
+                            </div>
+
+                        </div>
+                    </header>
+
+                    <!-- Main Dynamic Area -->
+                    <main class="flex-1">
+                        ${this.state.activeTab === 'home' ? this.compileHomeTab(activeProductInSlider, activeSliderColor) : ''}
+                        ${this.state.activeTab === 'products' ? this.compileProductsTab(filteredProducts) : ''}
+                        ${this.state.activeTab === 'infrastructure' ? this.compileInfrastructureTab() : ''}
+                        ${this.state.activeTab === 'franchises' ? this.compileFranchisesTab() : ''}
+                        ${this.state.activeTab === 'warranty' ? this.compileWarrantyTab() : ''}
+                    </main>
+
+                    <!-- Checkout Sidebar -->
+                    ${this.state.isCartOpen ? this.compileCartSidebar(cartSubtotal, isEligibleForDiscount, standardDiscountAmount, isEligibleForBuy5Get2, buy5Get2Discount, isEligibleForCoupon, couponDiscountAmount, cartFinalTotal) : ''}
+
+                    <!-- Product Spec Details Modal -->
+                    ${this.state.selectedProduct ? this.compileDetailsModal() : ''}
+
+                    <!-- Global Footer -->
+                    <footer class="bg-slate-950 text-gray-400 border-t border-slate-850 pt-16 pb-8">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 flex items-center justify-center bg-gradient-to-tr from-cyan-500 to-blue-600 rounded-xl">
+                                        <span class="font-black text-white text-sm">DEV</span>
+                                    </div>
+                                    <h4 class="text-white font-bold text-xs uppercase tracking-widest">DEV ELECTRONIC PVT. LTD.</h4>
+                                </div>
+                                <p class="text-xs text-gray-400 leading-relaxed">
+                                    Where Innovation Meets Everyday Life.<br>Authorized Multi-Brand Retailer.
+                                </p>
+                                <div class="text-xs space-y-1">
+                                    <p class="font-bold text-gray-300">🏢 Jamnagar HQ Address:</p>
+                                    <p>GIDC PHASE-3, 3177,</p>
+                                    <p>"DEV ELECTRONIC PVT. LTD.",</p>
+                                    <p>JAMNAGAR, GUJARAT, INDIA.</p>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Quick Shortcuts</h5>
+                                <ul class="text-xs space-y-2.5">
+                                    <li><button onclick="App.state.activeTab = 'products'; App.render();" class="hover:text-cyan-400 text-left transition">Products & Brands</button></li>
+                                    <li><button onclick="App.state.activeTab = 'infrastructure'; App.render();" class="hover:text-cyan-400 text-left transition">Virtual Infrastructure</button></li>
+                                    <li><button onclick="App.state.activeTab = 'franchises'; App.render();" class="hover:text-cyan-400 text-left transition">All Franchise Addresses</button></li>
+                                    <li><button onclick="App.state.activeTab = 'warranty'; App.render();" class="hover:text-cyan-400 text-left transition">Activate Warranty Ticket</button></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Indian Network Hubs</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed mb-2">
+                                    Rajkot, Ahmedabad, Mumbai, Delhi, Munnar, Bangalore, Jaipur, Bhopal, Indore, Chandigarh, Lucknow, Chennai.
+                                </p>
+                                <h5 class="text-white font-bold text-xs uppercase tracking-wider mt-4 mb-2">Global Outlets</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">
+                                    Moscow, Singapore, Algeria, France, California, Canada, St. Lucia, Perth.
+                                </p>
+                            </div>
+                            <div class="space-y-4">
+                                <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Head Office Support</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">For franchise inquiries, billing verification, or brand authorization:</p>
+                                <ul class="text-xs space-y-2 text-cyan-300">
+                                    <li class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5"></i> +91 288 256 3311</li>
+                                    <li class="flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5"></i> jamnagar.hq@develectronic.in</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-900 text-center text-xs">
+                            <p>© 2026 DEV ELECTRONIC PVT. LTD. All rights reserved. Designed with premium multi-brand integration presets.</p>
+                        </div>
+                    </footer>
+                `;
+
+                // Fire Lucide to render all custom vector icons instantly
+                lucide.createIcons();
+            },
+
+            compileHomeTab(activeProduct, activeColor) {
+                return `
+                    <!-- Hero slider section -->
+                    <section class="relative overflow-hidden pt-10 pb-16 bg-gradient-to-b from-[#0c1222] to-[#0f172a]">
+                        <div class="absolute inset-0 opacity-10 pointer-events-none">
+                            <div class="absolute top-20 left-10 w-64 h-64 bg-cyan-500 rounded-full blur-3xl"></div>
+                            <div class="absolute bottom-20 right-10 w-96 h-96 bg-indigo-500 rounded-full blur-3xl"></div>
+                        </div>
+
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                            <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+                                <div class="inline-flex items-center space-x-2 bg-slate-850 border border-slate-700 px-3.5 py-1.5 rounded-full text-xs text-cyan-300 font-semibold uppercase tracking-wider">
+                                    <i data-lucide="award" class="w-4 h-4 text-cyan-400"></i>
+                                    <span>Authorized Multi-Brand Global Partner</span>
+                                </div>
+                                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-white">
+                                    Where <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-blue-500">Innovation</span> Meets Everyday Life.
+                                </h2>
+                                <p class="text-gray-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
+                                    Step inside <strong>DEV ELECTRONIC PVT. LTD.</strong> Experience luxury high-end consumer technology, home automation, gaming arenas, and smart appliances under one roof in Jamnagar, Gujarat.
+                                </p>
+                                <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                                    <button onclick="App.state.activeTab = 'products'; App.render();" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-blue-600 hover:brightness-110 font-bold transition text-white shadow-xl flex items-center gap-2">
+                                        Explore Showroom Catalog <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                    </button>
+                                    <button onclick="document.getElementById('showroom-interactive-walkthrough')?.scrollIntoView({ behavior: 'smooth' });" class="px-6 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-gray-300 hover:bg-slate-700 font-semibold transition">
+                                        View CCTV Cam Feeds
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Showcase Active Slide Block -->
+                            <div class="lg:col-span-7 bg-[#131b2e]/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+                                <div class="absolute top-4 right-4 bg-gradient-to-r from-yellow-400 to-amber-500 text-black text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">
+                                    Interactive Live Swatch Switcher
+                                </div>
+
+                                <div class="mb-4">
+                                    <p class="text-xs text-cyan-400 font-black tracking-widest uppercase">Spotlight Highlight</p>
+                                    <h3 class="text-xl sm:text-2xl font-bold text-white">${activeProduct.name}</h3>
+                                    <p class="text-xs text-gray-400">By ${activeProduct.brand} • ${activeProduct.category}</p>
+                                </div>
+
+                                <!-- Live Render Core SVG -->
+                                <div class="h-64 sm:h-72 w-full bg-[#0a0f1d] rounded-2xl flex items-center justify-center relative overflow-hidden border border-slate-800 my-4 group">
+                                    ${this.renderProductSVG(activeProduct, activeColor)}
+
+                                    <!-- Arrow Selectors -->
+                                    <button onclick="App.state.sliderIndex = (App.state.sliderIndex - 1 + 6) % 6; App.render();" class="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/80 hover:bg-slate-800 text-gray-300">
+                                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                    </button>
+                                    <button onclick="App.state.sliderIndex = (App.state.sliderIndex + 1) % 6; App.render();" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/80 hover:bg-slate-800 text-gray-300">
+                                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+
+                                <div class="flex justify-between items-center mt-4 flex-wrap gap-4">
+                                    <div>
+                                        <span class="text-xs text-gray-400 block mb-1">Color Variant Selection:</span>
+                                        <div class="flex gap-2">
+                                            ${activeProduct.colors.map(col => `
+                                                <button onclick="App.handleColorChange(${activeProduct.id}, '${col.name}')" style="background-color: ${col.code}" class="w-6 h-6 rounded-full border-2 focus:ring-2 focus:ring-cyan-400 transition transform hover:scale-110 ${activeColor.name === col.name ? 'border-cyan-400 scale-125 shadow-md' : 'border-transparent'}"></button>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs text-gray-400 block">Our Showroom Price</span>
+                                        <span class="text-2xl font-black text-cyan-400">₹${activeProduct.basePrice.toLocaleString()}</span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 flex gap-3">
+                                    <button onclick="App.handleAddToCart(${activeProduct.id})" class="flex-1 py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl transition text-center text-sm shadow-md flex items-center justify-center gap-2">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i> Add to Shopping Cart
+                                    </button>
+                                    <button onclick="App.state.selectedProduct = PRODUCTS_DATA.find(p => p.id === ${activeProduct.id}); App.render();" class="px-5 py-3 bg-slate-800 hover:bg-slate-700 text-gray-300 font-semibold rounded-xl transition text-sm">
+                                        View Specs
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CCTV Virtual Tour -->
+                    <section class="py-16 bg-[#0a0f1d]" id="showroom-interactive-walkthrough">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center max-w-2xl mx-auto mb-10">
+                                <span class="text-xs uppercase tracking-widest font-bold text-cyan-400 block mb-1">Live Virtual Cam Player</span>
+                                <h3 class="text-3xl font-extrabold text-white">Interactive CCTV Showroom Tour</h3>
+                                <p class="text-gray-400 text-sm mt-1">
+                                    Switch between live camera nodes deployed inside our Jamnagar headquarters. Check our layout, design, and high-end tech display.
+                                </p>
+                            </div>
+
+                            <div class="bg-[#121829] border border-slate-800 rounded-3xl p-6 shadow-2xl">
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                                    
+                                    <!-- Player Panel -->
+                                    <div class="lg:col-span-8 relative rounded-2xl overflow-hidden aspect-video bg-black border border-slate-800">
+                                        <div class="absolute inset-0 pointer-events-none border-[12px] border-slate-950 z-20"></div>
+                                        <div class="absolute top-4 left-4 z-20 bg-red-600/90 text-white text-[9px] uppercase px-2 py-0.5 rounded font-mono font-bold animate-pulse flex items-center gap-1">
+                                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-white"></span> LIVE STREAMING
+                                        </div>
+                                        <div class="absolute top-4 right-4 z-20 text-right font-mono text-[9px] text-cyan-400 bg-slate-950/80 px-2 py-1 rounded">
+                                            CAM_${this.state.cctvCamera.toUpperCase()}_FEED_2026
+                                        </div>
+
+                                        <div class="absolute inset-0 flex items-center justify-center opacity-40">
+                                            ${this.state.cctvCamera === 'lobby' ? `<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800')"></div>` : ''}
+                                            ${this.state.cctvCamera === 'apple' ? `<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800')"></div>` : ''}
+                                            ${this.state.cctvCamera === 'iot' ? `<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80&w=800')"></div>` : ''}
+                                            ${this.state.cctvCamera === 'appliances' ? `<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&q=80&w=800')"></div>` : ''}
+                                        </div>
+
+                                        <div class="absolute inset-0 pointer-events-none z-10 flex flex-col justify-between p-8">
+                                            <div class="flex justify-between text-xs font-mono text-cyan-400">
+                                                <span>[HQ_DEV_RETAIL]</span>
+                                                <span>DATE: 04-JUL-2026</span>
+                                            </div>
+                                            <div class="self-center flex flex-col items-center">
+                                                <span class="text-white text-xs bg-black/80 px-4 py-2 rounded-lg font-bold border border-slate-800">
+                                                    ${this.state.cctvCamera === 'lobby' ? "📍 MAIN LOBBY & GAMING CONSOLE WALL" : ''}
+                                                    ${this.state.cctvCamera === 'apple' ? "📍 APPLE AUTHORIZED PREMIUM BAY" : ''}
+                                                    ${this.state.cctvCamera === 'iot' ? "📍 SMART HOME SWITCH & LIGHT TEST LAB" : ''}
+                                                    ${this.state.cctvCamera === 'appliances' ? "📍 HEAVY APPLIANCE ZONE (A/C & WASHERS)" : ''}
+                                                </span>
+                                            </div>
+                                            <div class="flex justify-between text-xs font-mono text-cyan-400">
+                                                <span>FPS: 60.0 / AUTOFLUX</span>
+                                                <span>JAMNAGAR, GUJARAT</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- CCTV Navigation buttons -->
+                                    <div class="lg:col-span-4 space-y-4">
+                                        <h4 class="text-white font-extrabold text-base flex items-center gap-2">
+                                            <i data-lucide="sliders" class="w-5 h-5 text-cyan-400"></i> Walkthrough Controller
+                                        </h4>
+                                        <p class="text-xs text-gray-400">
+                                            Interact with the terminals below to pan the cameras to distinct physical sections inside the Jamnagar flagship showroom.
+                                        </p>
+                                        <div class="space-y-2">
+                                            <button onclick="App.state.cctvCamera = 'lobby'; App.render();" class="w-full p-3.5 rounded-xl text-left text-xs font-bold border transition-all flex items-center justify-between ${this.state.cctvCamera === 'lobby' ? 'bg-cyan-500/10 border-cyan-400 text-cyan-300' : 'bg-[#0f1422] border-slate-800 text-gray-400 hover:border-slate-700'}">
+                                                <span>01. Main Lobby Gaming Zone</span>
+                                                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded font-mono">CAM_01_LBY</span>
+                                            </button>
+                                            <button onclick="App.state.cctvCamera = 'apple'; App.render();" class="w-full p-3.5 rounded-xl text-left text-xs font-bold border transition-all flex items-center justify-between ${this.state.cctvCamera === 'apple' ? 'bg-cyan-500/10 border-cyan-400 text-cyan-300' : 'bg-[#0f1422] border-slate-800 text-gray-400 hover:border-slate-700'}">
+                                                <span>02. Apple / Premium Flagships</span>
+                                                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded font-mono">CAM_02_APL</span>
+                                            </button>
+                                            <button onclick="App.state.cctvCamera = 'iot'; App.render();" class="w-full p-3.5 rounded-xl text-left text-xs font-bold border transition-all flex items-center justify-between ${this.state.cctvCamera === 'iot' ? 'bg-cyan-500/10 border-cyan-400 text-cyan-300' : 'bg-[#0f1422] border-slate-800 text-gray-400 hover:border-slate-700'}">
+                                                <span>03. Smart Home IoT Test Lab</span>
+                                                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded font-mono">CAM_03_IOT</span>
+                                            </button>
+                                            <button onclick="App.state.cctvCamera = 'appliances'; App.render();" class="w-full p-3.5 rounded-xl text-left text-xs font-bold border transition-all flex items-center justify-between ${this.state.cctvCamera === 'appliances' ? 'bg-cyan-500/10 border-cyan-400 text-cyan-300' : 'bg-[#0f1422] border-slate-800 text-gray-400 hover:border-slate-700'}">
+                                                <span>04. Heavy Appliances (A/C, Washer)</span>
+                                                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded font-mono">CAM_04_HVA</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Chairman block -->
+                    <section class="py-16 bg-slate-950">
+                        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="bg-gradient-to-tr from-[#111625] via-[#161f36] to-[#0c1222] rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-2xl relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-600/10 rounded-full blur-3xl"></div>
+                                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+                                    <div class="md:col-span-4 flex flex-col items-center">
+                                        <div class="relative">
+                                            <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl bg-gradient-to-tr from-cyan-400 via-indigo-600 to-blue-700 p-1 shadow-2xl">
+                                                <div class="w-full h-full bg-[#111625] rounded-xl overflow-hidden flex flex-col items-center justify-center relative">
+                                                    <i data-lucide="user" class="w-24 h-24 text-cyan-400"></i>
+                                                    <div class="absolute bottom-0 inset-x-0 bg-slate-900/95 py-2 text-center border-t border-slate-850">
+                                                        <p class="text-xs font-bold text-white">DEV SANGHANI</p>
+                                                        <p class="text-[9px] text-cyan-400">Chairman & Founder</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="absolute -bottom-3 -right-3 bg-yellow-400 text-slate-950 p-2 rounded-xl shadow-lg border-2 border-[#111625]">
+                                                <i data-lucide="award" class="w-6 h-6"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="md:col-span-8 space-y-6">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="h-0.5 w-8 bg-cyan-400"></div>
+                                            <p class="text-xs tracking-widest text-cyan-400 font-bold uppercase">From the Chairman's Desk</p>
+                                        </div>
+                                        <h3 class="text-2xl sm:text-3xl font-bold text-white italic">"Empowering lives through technology that bridges dream with reality."</h3>
+                                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                            "Since our inception, DEV ELECTRONIC PVT. LTD. has focused on a singular, powerful vision: bringing world-class electronic infrastructure to our home region of Jamnagar and extending our trust parameters across India and international capitals. We represent the absolute best of technology, paired with local accountability and custom-care relationships."
+                                        </p>
+                                        <div class="border-t border-slate-850 pt-4 flex justify-between items-center">
+                                            <div>
+                                                <h4 class="font-bold text-white text-lg">Dev Sanghani</h4>
+                                                <p class="text-xs text-gray-400">Chairman, Dev Electronic Pvt. Ltd.</p>
+                                            </div>
+                                            <div class="text-right">
+                                                <span class="text-[10px] text-gray-400 block uppercase tracking-wider">Headquartered at</span>
+                                                <span class="text-sm font-bold text-cyan-400">Jamnagar, Gujarat</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Amsterdam ticket generator -->
+                    <section class="py-16 bg-[#080d19] border-t border-slate-950 relative overflow-hidden" id="exhibition-section">
+                        <div class="absolute -bottom-10 -left-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                            <div class="bg-gradient-to-r from-slate-900 to-indigo-950 border border-indigo-500/40 rounded-3xl p-6 sm:p-10 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                                <div class="md:col-span-7 space-y-4">
+                                    <div class="inline-flex items-center space-x-2 bg-rose-500/10 text-rose-300 font-bold text-xs px-3 py-1 rounded-full uppercase">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5 mr-1"></i> Upcoming Global Exhibition
+                                    </div>
+                                    <h3 class="text-2xl sm:text-3xl font-black text-white">Join Us in Amsterdam</h3>
+                                    <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
+                                        DEV ELECTRONIC PVT. LTD. is representing premium Indian technological showcase concepts at the prestigious annual global trade event in Amsterdam!
+                                    </p>
+                                    <ul class="text-xs text-gray-300 space-y-2">
+                                        <li class="flex items-center gap-2">📍 <strong>Venue:</strong> RAI Amsterdam Convention Center</li>
+                                        <li class="flex items-center gap-2">🎪 <strong>Stall Assignment:</strong> Stall No. 3, 4, 5, 6</li>
+                                        <li class="flex items-center gap-2">🚀 <strong>Theme:</strong> Hyper Connected Indian Smart Home Innovations</li>
+                                    </ul>
+                                </div>
+
+                                <div class="md:col-span-5 bg-[#12192b] border border-slate-800 p-6 rounded-2xl text-center">
+                                    <h4 class="font-bold text-white mb-2 text-sm">Generate Free VIP Entry Pass</h4>
+                                    <p class="text-[11px] text-gray-400 mb-4">Register your name to download our custom visitor pass instantly.</p>
+                                    
+                                    ${!this.state.exhibitionTicket ? `
+                                        <form onsubmit="App.handleGenerateTicket(event)" class="space-y-3 text-left">
+                                            <div>
+                                                <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Your Full Name</label>
+                                                <input id="visitor-name-input" type="text" required placeholder="e.g. Dev Sanghani" class="w-full bg-[#0a0f1d] border border-slate-800 rounded-lg py-2 px-3 text-xs text-white focus:outline-none focus:border-cyan-400">
+                                            </div>
+                                            <button type="submit" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-2 rounded-lg text-xs transition">
+                                                Register VIP Pass
+                                            </button>
+                                        </form>
+                                    ` : `
+                                        <div class="space-y-4">
+                                            <div class="bg-gradient-to-r from-amber-500 to-yellow-400 p-0.5 rounded-xl text-slate-950">
+                                                <div class="bg-white p-3 rounded-xl font-mono text-left text-[11px] space-y-1.5 relative overflow-hidden">
+                                                    <div class="absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-950 rounded-full"></div>
+                                                    <div class="absolute -right-2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-950 rounded-full"></div>
+                                                    <div class="border-b border-dashed border-slate-300 pb-1.5 mb-1.5 text-center">
+                                                        <h5 class="font-bold text-xs tracking-tighter text-indigo-950">DEV ELECTRONIC PVT. LTD.</h5>
+                                                        <span class="text-[8px] bg-indigo-900 text-white px-2 py-0.5 rounded-full uppercase">AMSTERDAM VIP GUEST</span>
+                                                    </div>
+                                                    <div><strong>GUEST:</strong> ${this.state.exhibitionTicket.name}</div>
+                                                    <div><strong>PASS ID:</strong> <span class="text-cyan-800 font-bold">${this.state.exhibitionTicket.ticketId}</span></div>
+                                                    <div><strong>STALLS:</strong> ${this.state.exhibitionTicket.stalls}</div>
+                                                    <div><strong>DATE:</strong> ${this.state.exhibitionTicket.dates}</div>
+                                                </div>
+                                            </div>
+                                            <button onclick="App.state.exhibitionTicket = null; App.render();" class="text-xs text-rose-400 underline font-semibold hover:text-rose-300">
+                                                Register Another Guest
+                                            </button>
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Dynamic reviews board -->
+                    <section class="py-16 bg-slate-950">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                                
+                                <div class="lg:col-span-4 bg-[#111625] p-6 rounded-3xl border border-slate-800/80 space-y-4">
+                                    <h4 class="text-white font-extrabold text-lg">Leave Showroom Feedback</h4>
+                                    <p class="text-xs text-gray-400">Share your customer feedback experience with our local or global multi-brand hubs.</p>
+                                    
+                                    <form onsubmit="App.handlePostReview(event)" class="space-y-3.5">
+                                        <div>
+                                            <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Your Name</label>
+                                            <input id="review-name" type="text" required placeholder="e.g. Anand Vyas" class="w-full bg-[#0a0f1d] border border-slate-800 rounded-lg py-2 px-3 text-xs text-white focus:outline-none focus:border-cyan-400">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Location</label>
+                                                <input id="review-location" type="text" placeholder="e.g. Jamnagar" class="w-full bg-[#0a0f1d] border border-slate-800 rounded-lg py-2 px-3 text-xs text-white focus:outline-none focus:border-cyan-400">
+                                            </div>
+                                            <div>
+                                                <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Region Hub</label>
+                                                <select id="review-region" class="w-full bg-[#0a0f1d] border border-slate-800 rounded-lg py-2 px-3 text-xs text-white focus:outline-none focus:border-cyan-400">
+                                                    <option value="india">🇮🇳 India</option>
+                                                    <option value="international">🌐 Global</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Star Rating</label>
+                                                <select id="review-rating" class="w-full bg-[#0a0f1d] border border-slate-800 rounded-lg py-2 px-3 text-xs text-white focus:outline-none focus:border-cyan-400">
+                                                    <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                                                    <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                                                    <option value="3">⭐⭐⭐ (3/5)</option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Product Purchased</label>
+                                                <select id="review-product" class="w-full bg-[#0a0f1d] border border-slate-800 rounded-lg py-2 px-3 text-xs text-white focus:outline-none focus:border-cyan-400">
+                                                    ${PRODUCTS_DATA.map(p => `<option value="${p.name}">${p.name}</option>`).join('')}
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="text-[10px] uppercase font-bold text-gray-400 block mb-1">Your Review</label>
+                                            <textarea id="review-comment" rows="3" required placeholder="Describe your experience..." class="w-full bg-[#0a0f1d] border border-slate-800 rounded-lg py-2 px-3 text-xs text-white focus:outline-none focus:border-cyan-400"></textarea>
+                                        </div>
+                                        <button type="submit" class="w-full py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-lg text-xs transition flex items-center justify-center gap-1.5">
+                                            <i data-lucide="send" class="w-4 h-4"></i> Post Review To Dynamic Board
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div class="lg:col-span-8 space-y-6">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                                        <div>
+                                            <span class="text-xs uppercase tracking-widest font-black text-cyan-400">Live Feedback Board</span>
+                                            <h4 class="text-2xl font-black text-white">Guest Reviews & Testimonials</h4>
+                                        </div>
+                                        <div class="inline-flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+                                            <button onclick="App.state.activeReviewRegion = 'india'; App.render();" class="px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${this.state.activeReviewRegion === 'india' ? 'bg-cyan-500 text-slate-950' : 'text-gray-400 hover:text-white'}">
+                                                🇮🇳 Indian Board
+                                            </button>
+                                            <button onclick="App.state.activeReviewRegion = 'international'; App.render();" class="px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${this.state.activeReviewRegion === 'international' ? 'bg-cyan-500 text-slate-950' : 'text-gray-400 hover:text-white'}">
+                                                🌐 Global Board
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        ${this.state.reviewsState[this.state.activeReviewRegion].map(rev => `
+                                            <div class="bg-[#121727] border border-slate-850 p-5 rounded-2xl flex flex-col justify-between relative hover:border-slate-700 transition">
+                                                <div>
+                                                    <div class="flex text-yellow-400 gap-0.5 mb-2">
+                                                        ${Array(rev.rating).fill('<i data-lucide="star" class="w-3.5 h-3.5 fill-current text-yellow-400"></i>').join('')}
+                                                    </div>
+                                                    <p class="text-gray-300 text-xs italic leading-relaxed">"${rev.comment}"</p>
+                                                </div>
+                                                <div class="mt-4 pt-3 border-t border-slate-800/60 flex justify-between items-center text-[10px]">
+                                                    <div>
+                                                        <h5 class="font-bold text-white">${rev.name}</h5>
+                                                        <span class="text-cyan-400">${rev.location}</span>
+                                                    </div>
+                                                    <span class="bg-slate-950 text-gray-400 px-2.5 py-0.5 rounded font-semibold max-w-[130px] truncate">${rev.product}</span>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+                `;
+            },
+
+            compileProductsTab(filteredProducts) {
+                return `
+                    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+                            <div>
+                                <h3 class="text-3xl font-black text-white">Interactive Electronic Showcase</h3>
+                                <p class="text-gray-400 text-sm mt-1">Multi-brand curated hardware. Choose your color choice to adjust the dynamic render.</p>
+                            </div>
+                            <div class="bg-[#151c2f] border border-slate-800 rounded-2xl px-4 py-2 text-xs text-gray-300 flex items-center space-x-3">
+                                <span class="inline-block w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+                                <span><strong>18 Premium Devices</strong> Ready For Delivery</span>
+                            </div>
+                        </div>
+
+                        <!-- Category Filters -->
+                        <div class="flex gap-2 overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-slate-800 mb-8">
+                            ${CATEGORIES.map(cat => `
+                                <button onclick="App.state.activeCategory = '${cat}'; App.render();" class="px-5 py-2.5 rounded-full text-xs font-bold transition duration-150 shrink-0 ${this.state.activeCategory === cat ? 'bg-cyan-500 text-slate-950 shadow-md scale-105' : 'bg-slate-900 text-gray-300 hover:bg-slate-800'}">
+                                    ${cat}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <!-- Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            ${filteredProducts.map(p => {
+                                const activeColorChoice = this.state.productColorChoices[p.id] || p.colors[0];
+                                return `
+                                    <div class="bg-[#111726]/95 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between hover:border-cyan-500/50 transition-all group hover:-translate-y-1">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <span class="text-[9px] bg-slate-800 text-cyan-400 font-extrabold px-2 py-0.5 rounded uppercase">${p.brand}</span>
+                                            <span class="text-xs text-yellow-400 flex items-center gap-1 font-bold">
+                                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i> ${p.rating}
+                                            </span>
+                                        </div>
+
+                                        <div class="h-44 bg-[#0a0e1c] rounded-xl flex items-center justify-center my-2 relative overflow-hidden border border-slate-800/80">
+                                            ${this.renderProductSVG(p, activeColorChoice)}
+                                        </div>
+
+                                        <h4 class="font-bold text-white text-sm line-clamp-1">${p.name}</h4>
+                                        <p class="text-[10px] text-gray-400 mb-2 italic line-clamp-1">"${p.tagline}"</p>
+
+                                        <div class="my-2.5">
+                                            <span class="text-[10px] text-gray-400 block mb-1">Color Option:</span>
+                                            <div class="flex gap-1.5">
+                                                ${p.colors.map(col => `
+                                                    <button onclick="App.handleColorChange(${p.id}, '${col.name}')" style="background-color: ${col.code}" class="w-5 h-5 rounded-full border transition-transform ${activeColorChoice.name === col.name ? 'border-cyan-400 scale-110 shadow-sm' : 'border-transparent hover:scale-105'}"></button>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+
+                                        <div class="border-t border-slate-800 pt-3 mt-2 flex items-center justify-between">
+                                            <div>
+                                                <span class="text-[9px] text-gray-500 block uppercase font-bold">Showroom Price</span>
+                                                <span class="text-sm font-extrabold text-cyan-400">₹${p.basePrice.toLocaleString()}</span>
+                                            </div>
+                                            <div class="flex gap-1">
+                                                <button onclick="App.state.selectedProduct = PRODUCTS_DATA.find(pd => pd.id === ${p.id}); App.render();" class="p-1.5 bg-slate-800 hover:bg-slate-700 text-gray-300 rounded-lg text-xs">
+                                                    <i data-lucide="info" class="w-4 h-4"></i>
+                                                </button>
+                                                <button onclick="App.handleAddToCart(${p.id})" class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:brightness-110 text-white font-bold px-3 py-1.5 rounded-lg text-xs flex items-center gap-1 shadow">
+                                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Buy
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+                `;
+            },
+
+            compileInfrastructureTab() {
+                return `
+                    <section class="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                        <div class="text-center max-w-2xl mx-auto">
+                            <span class="text-xs uppercase tracking-widest font-black text-cyan-400">Layout architecture</span>
+                            <h3 class="text-3xl font-extrabold text-white mt-1">Smart Showroom Floorplan</h3>
+                            <p class="text-gray-300 text-sm mt-2">
+                                Our dynamic showroom layout at GIDC Phase-3 Jamnagar is divided into state-of-the-art interactive experience nodes.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#111726] border border-slate-800 p-6 sm:p-8 rounded-3xl space-y-6">
+                            <h4 class="text-white font-extrabold text-lg">Flagship Hub Floorplan Blueprint</h4>
+                            <p class="text-xs text-gray-400">Visual blueprint representing technical parameters deployed on our GIDC flagship floor.</p>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="bg-slate-900 border-2 border-dashed border-cyan-500/40 p-4 rounded-xl text-center">
+                                    <span class="text-xs bg-cyan-500 text-slate-950 font-black px-2 py-0.5 rounded uppercase block mb-2">Zone A</span>
+                                    <h5 class="font-bold text-white text-sm">Apple Experience Bay</h5>
+                                </div>
+                                <div class="bg-slate-900 border-2 border-dashed border-indigo-500/40 p-4 rounded-xl text-center">
+                                    <span class="text-xs bg-indigo-500 text-slate-950 font-black px-2 py-0.5 rounded uppercase block mb-2">Zone B</span>
+                                    <h5 class="font-bold text-white text-sm">IoT Integration Lab</h5>
+                                </div>
+                                <div class="bg-slate-900 border-2 border-dashed border-purple-500/40 p-4 rounded-xl text-center">
+                                    <span class="text-xs bg-purple-500 text-slate-950 font-black px-2 py-0.5 rounded uppercase block mb-2">Zone C</span>
+                                    <h5 class="font-bold text-white text-sm">Audio Sound Chamber</h5>
+                                </div>
+                                <div class="bg-slate-900 border-2 border-dashed border-rose-500/40 p-4 rounded-xl text-center">
+                                    <span class="text-xs bg-rose-500 text-slate-950 font-black px-2 py-0.5 rounded uppercase block mb-2">Zone D</span>
+                                    <h5 class="font-bold text-white text-sm">Heavy Appliance Yard</h5>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#0b0e1a] p-4 rounded-xl border border-slate-800 text-xs text-gray-300 leading-relaxed">
+                                <strong>Environmental Infrastructure:</strong> Our GIDC Jamnagar flagship operates a **Zero Carbon** system. High wattage appliances run on hybrid solar grids connected back to our secure technical core.
+                            </div>
+                        </div>
+                    </section>
+                `;
+            },
+
+            compileFranchisesTab() {
+                return `
+                    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center max-w-2xl mx-auto mb-10">
+                            <span class="text-xs uppercase tracking-widest font-black text-cyan-400">Global Network Coordinates</span>
+                            <h3 class="text-3xl font-extrabold text-white mt-1">Our Franchises & Headquarter</h3>
+                            <p class="text-gray-400 text-sm mt-1">Explore contact coordinates for state and global locations.</p>
+                        </div>
+
+                        <!-- HQ Banner -->
+                        <div class="bg-gradient-to-tr from-slate-900 via-[#101726] to-slate-900 border border-cyan-400/35 rounded-3xl p-6 sm:p-8 mb-12 shadow-xl">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                                <div>
+                                    <span class="bg-cyan-500 text-slate-950 text-[10px] font-black px-3 py-1 rounded uppercase block mb-2 w-max">
+                                        Flagship Headquarter
+                                    </span>
+                                    <h4 class="text-2xl font-black text-white">DEV ELECTRONIC PVT. LTD.</h4>
+                                    <p class="text-gray-300 text-xs sm:text-sm mt-1 max-w-xl leading-relaxed">
+                                        📍 GIDC PHASE-3, 3177, "DEV ELECTRONIC PVT. LTD.", JAMNAGAR, GUJARAT, INDIA.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-2.5">
+                                    <a href="tel:+912882563311" class="bg-[#1a253d] border border-slate-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-slate-700 transition flex items-center gap-1.5">
+                                        <i data-lucide="phone" class="w-4 h-4"></i> Call HQ support
+                                    </a>
+                                    <a href="mailto:info@develectronic.in" class="bg-cyan-500 text-slate-950 px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-cyan-400 transition flex items-center gap-1.5">
+                                        <i data-lucide="mail" class="w-4 h-4"></i> Email Desk
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Selector Buttons -->
+                        <div class="flex justify-center mb-8 border-b border-slate-800 pb-4">
+                            <div class="inline-flex bg-slate-900 p-1.5 rounded-xl border border-slate-850">
+                                <button onclick="App.state.activeFranchiseRegion = 'india'; App.render();" class="px-6 py-2.5 rounded-lg text-xs font-bold transition flex items-center gap-2 ${this.state.activeFranchiseRegion === 'india' ? 'bg-cyan-500 text-slate-950' : 'text-gray-400 hover:text-white'}">
+                                    🇮🇳 Indian Franchise Network (${FRANCHISE_LOCATIONS.india.length})
+                                </button>
+                                <button onclick="App.state.activeFranchiseRegion = 'international'; App.render();" class="px-6 py-2.5 rounded-lg text-xs font-bold transition flex items-center gap-2 ${this.state.activeFranchiseRegion === 'international' ? 'bg-cyan-500 text-slate-950' : 'text-gray-400 hover:text-white'}">
+                                    🌐 International Outlets (${FRANCHISE_LOCATIONS.international.length})
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${FRANCHISE_LOCATIONS[this.state.activeFranchiseRegion].map(fran => `
+                                <div class="bg-[#111726] border border-slate-800 p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/50 transition">
+                                    <div>
+                                        <div class="flex items-center space-x-2 text-cyan-400 mb-2">
+                                            <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
+                                            <h5 class="font-extrabold text-white text-sm sm:text-base">${fran.name}</h5>
+                                        </div>
+                                        <p class="text-gray-400 text-xs mb-4 leading-relaxed">${fran.address}</p>
+                                    </div>
+
+                                    <div class="border-t border-slate-850 pt-3 text-[11px] space-y-1 text-gray-300">
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-500 font-bold">Manager Desk:</span>
+                                            <span>${fran.manager}</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-500 font-bold">Call Outlet:</span>
+                                            <span class="text-cyan-300">${fran.phone}</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-500 font-bold">Email Desk:</span>
+                                            <span class="text-indigo-300">${fran.email}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+                `;
+            },
+
+            compileWarrantyTab() {
+                return `
+                    <section class="py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-10">
+                            <span class="text-xs uppercase tracking-widest font-black text-cyan-400 block mb-1">Assistance Hub</span>
+                            <h3 class="text-3xl font-extrabold text-white">Showroom Warranty & Support Center</h3>
+                            <p class="text-gray-300 text-xs sm:text-sm">Register domestic/global warranties with authorized brands directly online.</p>
+                        </div>
+
+                        <div class="bg-[#111726] border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                            ${!this.state.warrantyRegistered ? `
+                                <form onsubmit="App.handleWarrantyRegister(event)" class="space-y-6">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="text-xs uppercase tracking-wider font-bold text-gray-400 block mb-1">Customer Full Name</label>
+                                            <input id="warranty-name" type="text" required placeholder="e.g. Dev Sanghani" class="w-full bg-[#0a0e1a] border border-slate-800 rounded-lg py-2.5 px-3.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                                        </div>
+                                        <div>
+                                            <label class="text-xs uppercase tracking-wider font-bold text-gray-400 block mb-1">Mobile Contact No.</label>
+                                            <input id="warranty-phone" type="tel" required placeholder="e.g. +91 99000 88888" class="w-full bg-[#0a0e1a] border border-slate-800 rounded-lg py-2.5 px-3.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="text-xs uppercase tracking-wider font-bold text-gray-400 block mb-1">Product Invoice / Serial No.</label>
+                                            <input id="warranty-serial" type="text" required placeholder="e.g. DEV-INV-2026-9901" class="w-full bg-[#0a0e1a] border border-slate-800 rounded-lg py-2.5 px-3.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                                        </div>
+                                        <div>
+                                            <label class="text-xs uppercase tracking-wider font-bold text-gray-400 block mb-1">Device Category Group</label>
+                                            <select id="warranty-category" class="w-full bg-[#0a0e1a] border border-slate-800 rounded-lg py-2.5 px-3.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                                                <option>Smartphone</option>
+                                                <option>Smartwatch</option>
+                                                <option>Laptop</option>
+                                                <option>Smart Appliances</option>
+                                                <option>Home Theater</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="text-xs uppercase tracking-wider font-bold text-gray-400 block mb-1">Describe Support/Issue Required (Optional)</label>
+                                        <textarea id="warranty-issue" placeholder="Briefly tell us how our technicians can help..." rows="4" class="w-full bg-[#0a0e1a] border border-slate-800 rounded-lg py-2.5 px-3.5 text-xs text-white focus:outline-none focus:border-cyan-400"></textarea>
+                                    </div>
+
+                                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold rounded-xl transition hover:brightness-110 shadow-lg text-sm">
+                                        Register Showroom Support Request
+                                    </button>
+                                </form>
+                            ` : `
+                                <div class="text-center py-8 space-y-4">
+                                    <div class="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-2 border border-emerald-500/40">
+                                        <i data-lucide="check-circle" class="w-10 h-10"></i>
+                                    </div>
+                                    <h4 class="text-xl font-bold text-white">Warranty Ticket Registered</h4>
+                                    <p class="text-gray-300 text-sm max-w-md mx-auto">
+                                        A representative from our GIDC Phase-3 Jamnagar headquarters will contact you at <strong>${this.state.warrantyForm.phone}</strong> shortly.
+                                    </p>
+                                    <button onclick="App.state.warrantyRegistered = false; App.render();" class="text-xs text-cyan-400 underline font-semibold block mx-auto hover:text-cyan-300">
+                                        Submit another support ticket
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    </section>
+                `;
+            },
+
+            compileCartSidebar(cartSubtotal, isEligibleForDiscount, standardDiscountAmount, isEligibleForBuy5Get2, buy5Get2Discount, isEligibleForCoupon, couponDiscountAmount, cartFinalTotal) {
+                return `
+                    <div class="fixed inset-0 z-50 overflow-hidden bg-black/80 backdrop-blur-sm">
+                        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+                            <div class="w-screen max-w-md">
+                                <div class="h-full flex flex-col bg-[#0f1422] shadow-2xl border-l border-slate-850">
+                                    
+                                    <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+                                        <div class="flex items-center space-x-2.5">
+                                            <i data-lucide="shopping-cart" class="w-5 h-5 text-cyan-400"></i>
+                                            <h3 class="text-lg font-bold text-white">Your Checkout Sandbox</h3>
+                                        </div>
+                                        <button onclick="App.state.isCartOpen = false; App.render();" class="p-1.5 bg-slate-900 rounded-lg text-gray-400 hover:text-white transition">
+                                            <i data-lucide="x" class="w-5 h-5"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                                        ${this.state.cart.length === 0 ? `
+                                            <div class="text-center py-12 space-y-4">
+                                                <i data-lucide="shopping-cart" class="w-12 h-12 text-gray-600 mx-auto"></i>
+                                                <p class="text-gray-400 text-sm">Your Sandbox Cart is empty.</p>
+                                            </div>
+                                        ` : `
+                                            <div class="space-y-4">
+                                                ${this.state.cart.map(item => `
+                                                    <div class="bg-[#161c2c] p-3.5 rounded-xl border border-slate-800 flex items-center justify-between gap-3">
+                                                        <div class="w-10 h-10 shrink-0 bg-slate-950 rounded-lg flex items-center justify-center relative overflow-hidden">
+                                                            <div class="absolute inset-0 bg-gradient-to-b opacity-10 ${item.color.imageColor}"></div>
+                                                            <span class="text-[10px] text-gray-500 font-black">DEV</span>
+                                                        </div>
+                                                        <div class="flex-1 min-w-0">
+                                                            <h5 class="text-xs font-bold text-white truncate">${item.name}</h5>
+                                                            <p class="text-[9px] text-gray-400">Color: ${item.color.name} • ${item.brand}</p>
+                                                            <span class="text-xs font-semibold text-cyan-400">₹${item.price.toLocaleString()}</span>
+                                                        </div>
+                                                        <div class="flex items-center space-x-1.5">
+                                                            <button onclick="App.handleUpdateQuantity('${item.cartItemId}', -1)" class="p-1 bg-slate-800 hover:bg-slate-700 rounded text-gray-300">
+                                                                <i data-lucide="minus" class="w-3 h-3"></i>
+                                                            </button>
+                                                            <span class="text-xs font-bold text-white px-1.5">${item.quantity}</span>
+                                                            <button onclick="App.handleUpdateQuantity('${item.cartItemId}', 1)" class="p-1 bg-slate-800 hover:bg-slate-700 rounded text-gray-300">
+                                                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                                            </button>
+                                                            <button onclick="App.handleRemoveFromCart('${item.cartItemId}')" class="p-1 bg-slate-900 hover:bg-slate-850 text-rose-400 rounded">
+                                                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                `).join('')}
+                                            </div>
+                                        `}
+
+                                        <!-- Promo advisories inside checkout -->
+                                        ${this.state.cart.length > 0 ? `
+                                            <div class="bg-[#121727] p-4 rounded-xl border border-slate-800 space-y-3">
+                                                <h4 class="text-xs font-extrabold text-cyan-400 flex items-center gap-1">
+                                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Promotion Live Indicators:
+                                                </h4>
+                                                <div class="text-[11px] flex items-center justify-between">
+                                                    <span class="text-gray-300">₹10K Shopping 10% Discount:</span>
+                                                    ${isEligibleForDiscount ? `
+                                                        <span class="text-green-400 font-bold">Unlocked (-₹${standardDiscountAmount.toLocaleString()})</span>
+                                                    ` : `
+                                                        <span class="text-gray-500">Spend ₹${(10000 - cartSubtotal).toLocaleString()} more to save 10%</span>
+                                                    `}
+                                                </div>
+
+                                                <div class="text-[11px] space-y-1">
+                                                    <div class="flex justify-between">
+                                                        <span class="text-gray-300">₹50K Buy 5 Get 2 Deal:</span>
+                                                        ${isEligibleForBuy5Get2 ? `
+                                                            <span class="text-emerald-400 font-bold animate-pulse">Unlocked (-₹${buy5Get2Discount.toLocaleString()})</span>
+                                                        ` : `
+                                                            <span class="text-gray-500">
+                                                                ${cartSubtotal < 50000 
+                                                                    ? `Spend ₹${(50000 - cartSubtotal).toLocaleString()} more` 
+                                                                    : `Add ${5 - totalCartUnitsCount} more unit(s) to hit 5 items`
+                                                                }
+                                                            </span>
+                                                        `}
+                                                    </div>
+                                                    ${isEligibleForBuy5Get2 ? `
+                                                        <div class="bg-emerald-950/20 border border-emerald-500/30 p-2.5 rounded text-[10px] text-gray-300 mt-1">
+                                                            🚀 <strong>Buy 5 Get 2 Applied:</strong> The lowest 2 item units in your cart are completely free!
+                                                        </div>
+                                                    ` : ''}
+                                                </div>
+
+                                                <div class="text-[11px] space-y-1">
+                                                    <div class="flex justify-between">
+                                                        <span class="text-gray-300">₹55K Digital Scratch Card:</span>
+                                                        ${isEligibleForCoupon ? `
+                                                            <span class="text-purple-400 font-bold">Card Ready to Scratch!</span>
+                                                        ` : `
+                                                            <span class="text-gray-500">Spend ₹${(55000 - cartSubtotal).toLocaleString()} more</span>
+                                                        `}
+                                                    </div>
+
+                                                    ${isEligibleForCoupon ? `
+                                                        <div class="bg-[#1e1136]/50 border border-purple-500/30 p-3 rounded-lg text-center mt-1">
+                                                            ${!this.state.couponRevealed ? `
+                                                                <div class="space-y-2">
+                                                                    <p class="text-[10px] text-purple-300">Click to scratch/reveal the card!</p>
+                                                                    <div onclick="App.state.scratchProgress = Math.min(100, App.state.scratchProgress + 35); if(App.state.scratchProgress >= 100) { App.state.couponRevealed = true; App.triggerToast('Coupon code unlocked!'); } App.render();" class="h-10 bg-slate-700/80 hover:bg-slate-600 text-slate-300 rounded font-bold text-xs flex items-center justify-center cursor-pointer select-none relative overflow-hidden">
+                                                                        <div class="absolute inset-y-0 left-0 bg-purple-600 opacity-20 transition-all duration-150" style="width: ${this.state.scratchProgress}%"></div>
+                                                                        <span>${this.state.scratchProgress > 0 ? `Scratching... ${this.state.scratchProgress}%` : "Scratch Here"}</span>
+                                                                    </div>
+                                                                </div>
+                                                            ` : `
+                                                                <div class="space-y-2">
+                                                                    <span class="block text-[9px] uppercase tracking-wider text-gray-400 font-bold">COUPON CODE UNLOCKED</span>
+                                                                    <span class="text-xs font-black text-yellow-300 font-mono tracking-widest bg-slate-900 px-3 py-1.5 rounded inline-block border border-yellow-500/30">
+                                                                        DEV-PREMIUM-55K
+                                                                    </span>
+                                                                    ${!this.state.couponApplied ? `
+                                                                        <button onclick="App.state.couponApplied = true; App.triggerToast('₹5,000 discount applied!'); App.render();" class="w-full mt-1.5 py-1.5 bg-yellow-400 hover:bg-yellow-350 text-slate-950 font-extrabold rounded text-xs transition">
+                                                                            Apply Coupon Instantly
+                                                                        </button>
+                                                                    ` : `
+                                                                        <span class="block text-[11px] text-green-400 font-bold mt-2">✓ Coupon Discount Applied (-₹5,000)</span>
+                                                                    `}
+                                                                </div>
+                                                            `}
+                                                        </div>
+                                                    ` : ''}
+                                                </div>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+
+                                    <!-- Sidebar Footer -->
+                                    ${this.state.cart.length > 0 ? `
+                                        <div class="p-6 border-t border-slate-800 bg-[#0a0d17] space-y-4">
+                                            <div class="space-y-1.5 text-xs">
+                                                <div class="flex justify-between text-gray-400">
+                                                    <span>Cart Subtotal:</span>
+                                                    <span>₹${cartSubtotal.toLocaleString()}</span>
+                                                </div>
+                                                ${isEligibleForDiscount ? `
+                                                    <div class="flex justify-between text-green-400 font-medium">
+                                                        <span>Milestone 10% Off:</span>
+                                                        <span>-₹${standardDiscountAmount.toLocaleString()}</span>
+                                                    </div>
+                                                ` : ''}
+                                                ${buy5Get2Discount > 0 ? `
+                                                    <div class="flex justify-between text-emerald-400 font-medium">
+                                                        <span>Buy 5 Get 2 Free:</span>
+                                                        <span>-₹${buy5Get2Discount.toLocaleString()}</span>
+                                                    </div>
+                                                ` : ''}
+                                                ${this.state.couponApplied ? `
+                                                    <div class="flex justify-between text-yellow-400 font-medium">
+                                                        <span>Coupon Discount:</span>
+                                                        <span>-₹5,000</span>
+                                                    </div>
+                                                ` : ''}
+                                                <div class="border-t border-slate-800 pt-2 flex justify-between text-base font-black text-white">
+                                                    <span>Final Payable:</span>
+                                                    <span class="text-cyan-400">₹${cartFinalTotal.toLocaleString()}</span>
+                                                </div>
+                                            </div>
+
+                                            <button onclick="App.state.cart = []; App.state.isCartOpen = false; App.state.couponApplied = false; App.state.couponRevealed = false; App.state.scratchProgress = 0; App.triggerToast('Sandbox Order Dispatched Successfully!'); App.render();" class="w-full py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl text-center text-sm transition shadow-lg">
+                                                Complete Sandbox Checkout
+                                            </button>
+                                        </div>
+                                    ` : ''}
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            compileDetailsModal() {
+                const p = this.state.selectedProduct;
+                const activeChoice = this.state.productColorChoices[p.id] || p.colors[0];
+
+                return `
+                    <div class="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+                        <div class="bg-[#121829] border border-slate-800 rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl relative">
+                            <button onclick="App.state.selectedProduct = null; App.render();" class="absolute top-4 right-4 p-2 bg-slate-800 hover:bg-slate-700 rounded-full text-gray-400 hover:text-white transition z-20">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2">
+                                <div class="bg-[#0b0e1a] p-8 flex flex-col justify-between border-r border-slate-800 relative">
+                                    <div class="absolute inset-0 bg-gradient-to-b opacity-10 ${activeChoice.imageColor}"></div>
+                                    
+                                    <div class="relative z-10">
+                                        <span class="text-[10px] bg-indigo-900/60 text-indigo-300 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-widest">${p.brand}</span>
+                                        <p class="text-xs text-cyan-400 font-bold mt-2">${p.category}</p>
+                                    </div>
+
+                                    <div class="h-48 my-6 flex items-center justify-center relative">
+                                        ${this.renderProductSVG(p, activeChoice)}
+                                    </div>
+
+                                    <div class="relative z-10">
+                                        <span class="text-xs text-gray-400 block mb-1">Color Variant Selector:</span>
+                                        <div class="flex gap-2">
+                                            ${p.colors.map(col => `
+                                                <button onclick="App.handleColorChange(${p.id}, '${col.name}')" style="background-color: ${col.code}" class="w-6 h-6 rounded-full border-2 transition transform hover:scale-110 ${activeChoice.name === col.name ? 'border-cyan-400 scale-125' : 'border-transparent'}"></button>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-6 sm:p-8 space-y-6">
+                                    <div>
+                                        <h4 class="text-xl sm:text-2xl font-black text-white">${p.name}</h4>
+                                        <p class="text-xs text-gray-400 italic mt-1">"${p.tagline}"</p>
+                                    </div>
+
+                                    <div>
+                                        <h5 class="text-xs uppercase font-bold text-gray-400 tracking-wider mb-2">Key Highlights:</h5>
+                                        <ul class="text-xs text-gray-300 space-y-1.5 list-disc pl-4">
+                                            ${p.features.map(f => `<li>${f}</li>`).join('')}
+                                        </ul>
+                                    </div>
+
+                                    <div>
+                                        <h5 class="text-xs uppercase font-bold text-gray-400 tracking-wider mb-2">Technical Specifications:</h5>
+                                        <div class="bg-[#0b0e1a] p-3.5 rounded-xl border border-slate-850 space-y-1.5">
+                                            ${Object.entries(p.specs).map(([key, val]) => `
+                                                <div class="flex justify-between text-xs">
+                                                    <span class="text-gray-500 font-medium">${key}:</span>
+                                                    <span class="text-gray-300 text-right">${val}</span>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-between items-center pt-4 border-t border-slate-800">
+                                        <div>
+                                            <span class="text-xs text-gray-400 block">Showroom Price</span>
+                                            <span class="text-2xl font-black text-cyan-400">₹${p.basePrice.toLocaleString()}</span>
+                                        </div>
+                                        <button onclick="App.handleAddToCart(${p.id}); App.state.selectedProduct = null; App.render();" class="bg-gradient-to-r from-cyan-500 via-indigo-600 to-blue-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition hover:brightness-110 flex items-center gap-1.5 shadow-lg">
+                                            <i data-lucide="plus" class="w-4 h-4"></i> Add To Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        };
+
+        const TESTIMONIALS_SEED = {
+            india: [
+                { id: 1, name: "Harsh Sanghavi", location: "Jamnagar, Gujarat", rating: 5, comment: "The largest electronics showroom in Jamnagar. Got my Mitsubishi Heavy A/C installed within 4 hours of buying. Amazing customer service!", product: "Mitsubishi Heavy A/C" },
+                { id: 2, name: "Priya Patel", location: "Ahmedabad", rating: 5, comment: "The interactive smart home demo space in Ahmedabad showroom is spectacular. Dev Electronic delivers on its promise of innovation.", product: "Bosch Smart Switch Board" },
+                { id: 3, name: "Suresh Iyer", location: "Bangalore", rating: 4, comment: "Unbelievable deal of Get 2 Buy 5 on bulk purchases. Saved nearly 45,000 on my smart office fit-out. Extremely professional delivery.", product: "iPhone 15 Pro Max" }
+            ],
+            international: [
+                { id: 4, name: "Alexei Romanov", location: "Moscow, Russia", rating: 5, comment: "Astonishing international global standards. The staff is multi-lingual and guided me perfectly on global warranty policy. Spasibo!", product: "iPhone 15 Pro Max" },
+                { id: 5, name: "Chloe Dupont", location: "Paris, France", rating: 5, comment: "Incredible attention to detail. Dev Electronic showroom in Champs-Élysées is absolutely futurist. Got an amazing deal on my OLED Smart TV.", product: "LG OLED EVO TV" },
+                { id: 6, name: "Marcus Thompson", location: "California, USA", rating: 4, comment: "Highly reliable brand delivery. Dev Electronic is my go-to for custom gaming PCs. Safe international transport, zero custom hassle.", product: "Asus ROG Zephyrus PC" }
+            ]
+        };
+
+        // Initialize application strictly on load
+        window.onload = function() {
+            App.init();
+        };
+    </script>
+</body>
+</html>
